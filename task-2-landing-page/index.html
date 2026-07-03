@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Orthopaedic Consultation in Bengaluru | OrthoNow</title>
+<meta name="description" content="Get an expert orthopaedic opinion for knee or back pain. 9 clinics across Bengaluru. Book a consultation in under 60 seconds.">
+
+<!--
+  =====================================================================
+  ORTHONOW — "Book a Consultation" Landing Page
+  Campaign: Get an Expert Orthopaedic Opinion
+  Audience: Working professionals, 28–50, Bengaluru, knee/back pain
+  Build: Single-file HTML/CSS/vanilla JS. Zero external requests
+  (no web fonts, no image assets, no libraries) — this is deliberate,
+  it is the main lever for a 90+ PageSpeed Mobile score.
+  =====================================================================
+-->
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+     Palette chosen for "clinical trust + human warmth", not a
+     generic medical blue/white template:
+     — Ink (deep pine-teal): authority, calm, orthopaedic/joint cue
+     — Bone: warm, soft neutral background (not sterile white)
+     — Coral: the one warm, high-energy accent — reserved for the
+       conversion action only, so it never competes with itself
+     — Sage: secondary trust/healing cue for icons & checks
+     ============================================================ */
+  :root {
+    --ink: #12302B;
+    --ink-soft: #2F4C46;
+    --bone: #FAF7F2;
+    --bone-dim: #F1ECE3;
+    --coral: #C6432B;
+    --coral-dark: #A6371F;
+    --sage: #7C9A85;
+    --line: #E3DDD1;
+    --white: #FFFFFF;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(18, 48, 43, 0.10);
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bone);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  a { color: inherit; }
+
+  /* Visible focus state for keyboard users — never remove this */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  .chip:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------------- Header ---------------- */
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bone);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .header-call {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 8px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .header-call:hover { background: var(--ink); color: var(--white); }
+
+  /* ---------------- Hero ---------------- */
+  .hero {
+    padding: 44px 0 28px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: rgba(124, 154, 133, 0.14);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 6vw, 2.9rem);
+    line-height: 1.12;
+    margin: 0 0 14px;
+    color: var(--ink);
+    max-width: 16ch;
+  }
+  h1 .accent { color: var(--coral); }
+  .subhead {
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    color: var(--ink-soft);
+    max-width: 42ch;
+    margin: 0 0 26px;
+  }
+
+  /* Trust strip — quick-scan credibility, no images needed */
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 18px 0 6px;
+    border-top: 1px solid var(--line);
+  }
+  .trust-item { display: flex; flex-direction: column; }
+  .trust-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .trust-label {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------------- Booking Card ---------------- */
+  .booking-section { padding: 8px 0 48px; }
+  .booking-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 22px;
+    border: 1px solid var(--line);
+  }
+  .booking-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0 0 4px;
+  }
+  .booking-sub {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+  }
+
+  /* Signature element: symptom selector — this personalizes the
+     CTA and gives the sales/clinic team a qualified lead signal,
+     it is not decorative. */
+  .symptom-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .chip {
+    flex: 1 1 auto;
+    min-width: 96px;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--bone-dim);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--coral);
+    background: rgba(198, 67, 43, 0.08);
+    color: var(--coral-dark);
+  }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--bone-dim);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+  .field input:focus {
+    background: var(--white);
+    border-color: var(--ink-soft);
+  }
+  .field-error {
+    display: none;
+    font-size: 0.8rem;
+    color: var(--coral-dark);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .field.has-error input { border-color: var(--coral); }
+  .field.has-error .field-error { display: block; }
+
+  .cta-btn {
+    width: 100%;
+    padding: 16px 18px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--coral);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .cta-btn:hover { background: var(--coral-dark); }
+  .cta-btn:active { transform: scale(0.99); }
+
+  .reassurance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 12px;
+  }
+
+  /* Thank-you state */
+  .thankyou {
+    display: none;
+    text-align: center;
+    padding: 20px 4px 6px;
+  }
+  .thankyou.is-visible { display: block; }
+  .booking-form.is-hidden { display: none; }
+  .thankyou-icon {
+    width: 52px; height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thankyou h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 8px; }
+  .thankyou p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+  /* ---------------- Trust / Credentials Section ---------------- */
+  .trust-section { padding: 8px 0 52px; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    margin: 0 0 6px;
+  }
+  .section-sub {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0 0 26px;
+    max-width: 50ch;
+  }
+
+  .doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .doctor-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+  }
+  .doctor-avatar {
+    width: 56px; height: 56px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .doctor-card h3 { font-size: 0.98rem; margin: 0 0 3px; }
+  .doctor-card p { font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .review-card {
+    background: var(--bone-dim);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--line);
+  }
+  .review-stars { color: var(--coral); font-size: 0.95rem; margin-bottom: 8px; letter-spacing: 2px; }
+  .review-card p { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
+  .review-author { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+
+  /* ---------------- Sticky mobile CTA ---------------- */
+  .sticky-cta {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px;
+    box-shadow: 0 -6px 18px rgba(18,48,43,0.10);
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+  .sticky-cta.is-visible { transform: translateY(0); }
+  .sticky-cta a {
+    display: block;
+    text-align: center;
+    background: var(--coral);
+    color: var(--white);
+    font-weight: 700;
+    padding: 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.98rem;
+  }
+  @media (min-width: 860px) {
+    .sticky-cta { display: none; } /* desktop keeps the in-page form visible without needing the nudge */
+  }
+
+  /* ---------------- Footer ---------------- */
+  footer {
+    padding: 28px 0 90px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  @media (min-width: 860px) {
+    footer { padding-bottom: 32px; }
+  }
+
+  /* Two-column layout on larger screens */
+  @media (min-width: 860px) {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .booking-section { padding-top: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">OrthoNow</a>
+    <!--
+      Click-to-call — tracked by GTM via a Click trigger matching
+      the tel: href (see Task 1 schema, event: call_now_click).
+      Not implemented here since GTM isn't deployed in this file,
+      but the markup/class is what that trigger would target.
+    -->
+    <a class="header-call call-now-btn" href="tel:+918041234567" aria-label="Call OrthoNow now">
+      &#128222; Call Now
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO + FORM ================= -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">9 Clinics &middot; Bengaluru &middot; Hyderabad &middot; Chennai</span>
+        <h1>Get an Expert <span class="accent">Orthopaedic Opinion</span> Before Your Pain Gets Worse</h1>
+        <p class="subhead">
+          For working professionals dealing with knee or back pain — book a consultation
+          with an OrthoNow specialist and get a clear diagnosis, not just a prescription.
+        </p>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-num">4.8&#9733;</span>
+            <span class="trust-label">Patient rating</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-num">9</span>
+            <span class="trust-label">Clinics, 3 cities</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-num">12+ yrs</span>
+            <span class="trust-label">Avg. specialist experience</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-num">40,000+</span>
+            <span class="trust-label">Patients treated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= BOOKING CARD ================= -->
+      <div class="booking-section">
+        <div class="booking-card">
+
+          <form class="booking-form" id="consultationForm" novalidate>
+            <h2>Book Your Consultation</h2>
+            <p class="booking-sub">Takes under a minute. A clinic coordinator will call you back to confirm.</p>
+
+            <div class="field">
+              <label id="symptomLabel">What's bothering you?</label>
+              <div class="symptom-group" role="group" aria-labelledby="symptomLabel">
+                <div class="chip" role="button" tabindex="0" aria-pressed="false" data-symptom="Knee pain">Knee pain</div>
+                <div class="chip" role="button" tabindex="0" aria-pressed="false" data-symptom="Back pain">Back pain</div>
+                <div class="chip" role="button" tabindex="0" aria-pressed="false" data-symptom="Other">Other</div>
+              </div>
+            </div>
+
+            <div class="field" id="nameField">
+              <label for="patientName">Name</label>
+              <input type="text" id="patientName" name="patientName" autocomplete="name" aria-required="true" placeholder="Your full name">
+              <span class="field-error" id="nameError">Please enter your name.</span>
+            </div>
+
+            <div class="field" id="phoneField">
+              <label for="patientPhone">Phone number</label>
+              <input type="tel" id="patientPhone" name="patientPhone" autocomplete="tel" inputmode="numeric" aria-required="true" placeholder="10-digit mobile number">
+              <span class="field-error" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+            </div>
+
+            <button type="submit" class="cta-btn">Book Consultation</button>
+            <p class="reassurance">&#128274; Your number is only used to confirm your booking</p>
+          </form>
+
+          <!-- Thank-you state swapped in on submit, no page reload -->
+          <div class="thankyou" id="thankyouState" role="status" aria-live="polite">
+            <div class="thankyou-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M4 12.5L9.5 18L20 6" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2>You're booked in</h2>
+            <p id="thankyouMessage">Thanks — a clinic coordinator will call you within 30 minutes to confirm your consultation.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST / CREDENTIALS ================= -->
+  <section class="trust-section container">
+    <h2 class="section-title">Why patients choose OrthoNow</h2>
+    <p class="section-sub">Board-certified orthopaedic specialists, not general practitioners guessing at a knee X-ray.</p>
+
+    <div class="doctor-grid">
+      <div class="doctor-card">
+        <div class="doctor-avatar" aria-hidden="true">DR</div>
+        <h3>Dr. Ravi Menon</h3>
+        <p>MS Ortho &middot; Sports Injury &middot; 16 yrs</p>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" aria-hidden="true">DA</div>
+        <h3>Dr. Anjali Rao</h3>
+        <p>MS Ortho &middot; Spine &amp; Back Care &middot; 11 yrs</p>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" aria-hidden="true">DS</div>
+        <h3>Dr. Sameer Iyer</h3>
+        <p>DNB Ortho &middot; Joint Replacement &middot; 14 yrs</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">What patients say</h2>
+    <p class="section-sub">40,000+ consultations across Bengaluru, Hyderabad and Chennai.</p>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"I'd been ignoring my knee pain for months. The doctor found the actual cause in one visit and I didn't need surgery."</p>
+        <div class="review-author">Arjun K. &middot; Indiranagar</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Booked online during lunch, got a call back in 20 minutes, saw the doctor the same evening."</p>
+        <div class="review-author">Priya S. &middot; Whitefield</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"My back pain from long work hours finally has a real treatment plan, not just painkillers."</p>
+        <div class="review-author">Karthik R. &middot; HSR Layout</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <p>OrthoNow &middot; 9 clinics across Bengaluru, Hyderabad &amp; Chennai &middot; This is a campaign landing page for the "Book a Consultation" initiative.</p>
+</footer>
+
+<!-- Sticky mobile CTA — nudges scroll-past visitors back to the form -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#top">Book Your Consultation</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     dataLayer bootstrap
+     In production this array is created by the GTM container
+     snippet before this script runs. We initialise it defensively
+     so the form works even if GTM hasn't loaded yet (e.g. slow
+     network, ad blocker) — the push is queued either way.
+  ========================================================== */
+  window.dataLayer = window.dataLayer || [];
+
+  var form = document.getElementById('consultationForm');
+  var thankyou = document.getElementById('thankyouState');
+  var nameInput = document.getElementById('patientName');
+  var phoneInput = document.getElementById('patientPhone');
+  var nameField = document.getElementById('nameField');
+  var phoneField = document.getElementById('phoneField');
+  var chips = document.querySelectorAll('.chip');
+  var selectedSymptom = null;
+
+  /* ---- Symptom chip selection (single-select) ---- */
+  function selectChip(chip) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    chip.setAttribute('aria-pressed', 'true');
+    selectedSymptom = chip.getAttribute('data-symptom');
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { selectChip(chip); });
+    // keyboard support since chips are div[role=button], not native buttons
+    chip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectChip(chip);
+      }
+    });
+  });
+
+  /* ---- Validation helpers ---- */
+  function isValidPhone(value) {
+    var digits = value.replace(/\D/g, '');
+    return /^[6-9]\d{9}$/.test(digits); // Indian 10-digit mobile pattern
+  }
+
+  function setError(fieldEl, hasError) {
+    fieldEl.classList.toggle('has-error', hasError);
+  }
+
+  /* ---- Form submit ---- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var nameVal = nameInput.value.trim();
+    var phoneVal = phoneInput.value.trim();
+    var nameValid = nameVal.length >= 2;
+    var phoneValid = isValidPhone(phoneVal);
+
+    setError(nameField, !nameValid);
+    setError(phoneField, !phoneValid);
+
+    if (!nameValid || !phoneValid) {
+      // Diagnostic event — see Task 1 schema, event: form_error.
+      // Lets the marketing team see validation friction that inflates
+      // drop-off but isn't actually a demand problem.
+      window.dataLayer.push({
+        event: 'form_error',
+        step_number: 1,
+        error_field: !nameValid ? 'patientName' : 'patientPhone',
+        error_type: !nameValid ? 'required' : 'invalid_format'
+      });
+      (nameValid ? phoneInput : nameInput).focus();
+      return;
+    }
+
+    /* ------------------------------------------------------
+       CONVERSION EVENT — fires only after successful client-
+       side validation, i.e. on a genuine submit, never on load.
+
+       IMPORTANT — deviating slightly from the brief's example:
+       GA4 / Google Ads explicitly prohibit sending PII (name,
+       phone, email, etc.) through the dataLayer or into GA4
+       event parameters — accounts can be suspended for this.
+       So instead of pushing patient_name / phone_number raw,
+       we push non-identifying, CRO-meaningful parameters:
+         - clinic_interest: the symptom chip selected (helps
+           Ads/GA4 segment which pain point converts best)
+         - lead_id: a locally-generated reference token the
+           CRM/backend can use to reconcile this session with
+           the actual patient record (created server-side —
+           see Task 3 integration write-up)
+         - form_location: where on the page the form lives,
+           useful once this page has more than one form instance
+       The actual name/phone values are sent to the CRM via a
+       separate, non-GTM channel (see Task 3), never to GA4.
+    ------------------------------------------------------ */
+    var leadId = 'ORTHO-' + Date.now().toString(36).toUpperCase();
+
+    window.dataLayer.push({
+      event: 'consultation_form_submitted',
+      clinic_interest: selectedSymptom || 'Not specified',
+      lead_id: leadId,
+      form_location: 'hero_booking_card'
+    });
+
+    // Show thank-you state without a page reload
+    form.classList.add('is-hidden');
+    thankyou.classList.add('is-visible');
+    thankyou.focus && thankyou.setAttribute('tabindex', '-1');
+    thankyou.focus();
+  });
+
+  /* ---- Sticky mobile CTA: reveal once the hero form scrolls out of view ---- */
+  var stickyCta = document.getElementById('stickyCta');
+  var bookingCard = document.querySelector('.booking-card');
+
+  if ('IntersectionObserver' in window && stickyCta && bookingCard) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        stickyCta.classList.toggle('is-visible', !entry.isIntersecting);
+      });
+    }, { rootMargin: '-10% 0px 0px 0px' });
+    observer.observe(bookingCard);
+  }
+})();
+</script>
+
+</body>
+</html>
